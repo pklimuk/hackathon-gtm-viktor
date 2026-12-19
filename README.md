@@ -1,50 +1,62 @@
 # Viktor outbound autopilot
 
-Open this repo in Codex and say **“Run outbound demo.”** Alex starts with a single prospect and a draft. The walkthrough runs offline with fictional records, a mock VRM and simulated bookings. Python 3.10+ is the only dependency.
+Open this repo in Codex and say **“Run outbound demo.”** Alex reviews one prospect at a time, teaches the agent how to write and decides when to step in. The demo runs offline with Python 3.10+ and requires no accounts.
 
-## Two ways to find a buyer
+## What works today
 
-| Bucket | Evidence | Offer | Channel |
-| --- | --- | --- | --- |
-| Direct | An apparel operations team checks competitor prices weekly, like the mock VRM customer Field Loom | A report of price changes | LinkedIn |
-| Partner | A store advertises for a part-time VA to check late shipments with AI | A one-store pilot with human review of carrier drafts | Email |
+| Component | Status |
+| --- | --- |
+| Recorded walkthrough | Runs locally with four fictional prospects, simulated LinkedIn and email conversations, a mock VRM and mock Cal.com bookings. |
+| Review and controls | The CLI persists decisions and confidence in SQLite. It checks ownership, duplicate decisions, daily limits, pause, opt-out and takeover. |
+| Live prospect research | Verified from a local terminal. Zynt returned five signals. Three BetterContact profile requests via curl yielded one matching profile for human review. |
+| Provider access | Zynt health and live profile enrichment worked locally. BetterContact account access and Python profile requests returned HTTP 403 in the sandbox. The cause is unresolved. |
+| Production outreach | No live LinkedIn or HeyReach sends, CRM sync, inbox monitoring or calendar bookings. Native Viktor scheduling and marketplace installation remain unverified. |
 
-Try “Make it shorter because Alex prefers one question”, “Approve”, “Next”, then “Show the ledger”. Switch with “Switch to Partner”. Ask “Show me the orders at four days late”. Orders A, B and C are 0, 2 and 5 days late. At two days B and C qualify. At four only C qualifies. A preview preserves the original draft. Request an edit to apply the new cutoff.
+## What we prepared for the recording
 
-## Who acts on replies?
+The [demo skill](skills/outbound-autopilot/SKILL.md) uses [four fixed prospects](skills/outbound-autopilot/data/showcase/prospects.csv) so the same decisions can be replayed without provider access. Discovery and enrichment evidence are simulated. The CLI executes the review rules and records the decisions.
 
-Alex reviews first touches until confidence reaches 80 per bucket. Approval adds 10, a submitted revision adds 3 and stays pending, rejection subtracts 10. The employee can pause, take over or opt out a prospect. The agent handles routine objections and offers Tuesday at 10am Warsaw time on interest. The simulation hands complex requests to a person and stops on a decline. This keeps commitments with the employee and routine scheduling with the agent. A whole scripted conversation completes within one CLI turn.
+| Bucket | Example | Offer |
+| --- | --- | --- |
+| Direct · LinkedIn | Maya’s apparel team checks prices across 40 SKUs each week. Field Loom is the fictional VRM seed customer. | A weekly report showing competitor price changes. |
+| Partner · Email | Eva’s store advertised for a part-time assistant to check late shipments. | A one-store pilot with carrier drafts for human review. |
 
-The four source prospects stay separate from optional fictional practice. To demonstrate automation, approve both Direct cards, then request one extra practice prospect at a time and approve six more. Ask for another practice prospect. The ninth progresses automatically. Already queued cards always require review. The limits are 25 pending across buckets and 10 initial touches per employee per simulated day.
+1. Say **“Run outbound demo”**, then **“Make it shorter because Alex prefers one question.”** The revision stays pending.
+2. Say **“Approve”**, **“Next”** and **“Show the ledger”** to see the simulated conversation, the next card and the decision history.
+3. Say **“Switch to Partner”** and **“Show me the orders at four days late.”** Synthetic orders A, B and C are 0, 2 and 5 days late. At two days B and C qualify. At four only C qualifies. A preview keeps the draft unchanged.
+4. Say **“Reset demo”** for a fresh fictional run. Otherwise the next session continues from SQLite.
 
-## Run or package locally
+### Who handles replies?
+
+The agent handles routine objections and offers Tuesday at 10am Warsaw time on interest. A decline stops the thread. Complex questions go to a person so the agent cannot make unsupported commitments. The employee can pause or take over. Each scripted conversation completes within one CLI turn.
+
+### When does autopilot start?
+
+Confidence starts at zero for each employee and bucket. Approval adds 10, an edit with a reason adds 3, and rejection subtracts 10. The score measures permission to automate, separately from prospect fit. At 80, only newly discovered eligible prospects advance automatically. Queued drafts still need approval. The limits are 25 pending reviews across buckets and 10 first touches per employee per simulated day.
+
+The recording has two prospects per bucket. To rehearse the threshold from a fresh run, approve both Direct cards, then request and approve six extra [practice prospects](skills/outbound-autopilot/data/showcase/practice.csv) one at a time. Request one more. The ninth progresses automatically. The [original Mia and Jordan simulation](skills/outbound-autopilot/references/legacy.md) separately demonstrates commissions and a leaderboard under its own scoring rules.
+
+## Run or package the demo
 
 ```sh
 python3 skills/outbound-autopilot/scripts/outbound.py --db .outbound-state/alex.sqlite3 showcase start
 python3 scripts/package_demo.py
 ```
 
-The [walkthrough commands](skills/outbound-autopilot/references/showcase.md) use the token on each card to prevent duplicate decisions. Each explicit reset starts a new fictional run. [Job definitions](skills/outbound-autopilot/data/showcase/jobs.json) are paused and run on demand. The package at `.outbound-state/outbound-autopilot.zip` contains only the offline skill. No marketplace installation or native Viktor scheduler is assumed. The [original Mia and Jordan simulation](skills/outbound-autopilot/references/legacy.md) remains available for commissions, leaderboard and the older trust model.
+See the [walkthrough commands](skills/outbound-autopilot/references/showcase.md). The [two job definitions](skills/outbound-autopilot/data/showcase/jobs.json) are paused and run on demand. The ZIP at `.outbound-state/outbound-autopilot.zip` contains only the offline skill.
 
-## Optional research outside the demo
+## Using real prospects
 
-The separate [sourcing skill](skills/viktor-sourcing/SKILL.md) uses signed-in Zynt results or public fallback research. Use the [Zynt API](https://app.getzynt.com/docs) with `ZYNT_API_KEY` in the environment. The first command reads live signals and previews enrichment. The second can spend [BetterContact](https://doc.bettercontact.rocks/api-reference/enrich_profile/lead) credits with `BETTERCONTACT_API_KEY`. Never paste secrets into chat or store them in Git.
-
-```sh
-python3 skills/viktor-sourcing/scripts/source.py --zynt --search "pipeline" --scan 10
-python3 skills/viktor-sourcing/scripts/source.py --zynt --search "pipeline" --scan 10 --live --limit 1
-```
-
-The CLI ranks signals by Zynt score and checks employer names before selecting a buyer. If necessary it searches the first 100 employees returned for the company. Use `--bucket Direct` or `--bucket Partner` for campaign-specific checks. Missing evidence stays in research. Output is one JSON object per line. Each invocation fetches fresh data, so use normalized local JSON instead when you need fixed inputs.
-
-Preview a fictional input offline with the following command.
+The separate [live sourcing guide](docs/live-sourcing.md) covers API keys, the ignored `.env` file, profile checks and [the five-company run](docs/live-sourcing.md#observed-run-on-19-december-2026). With `ZYNT_API_KEY` configured, preview live candidates without spending BetterContact credits.
 
 ```sh
-python3 skills/viktor-sourcing/scripts/source.py skills/viktor-sourcing/example.json --bucket Direct
+python3 skills/viktor-sourcing/scripts/source.py --zynt --scan 5 --limit 3
 ```
 
-For real research use a separate ignored input file. Add `--live` with `BETTERCONTACT_API_KEY` set locally for profile-only API lookups. The default limit is three per invocation. Repeating a lookup may consume credits. Browser enrichment is also supported through the skill. No live data enters the mock VRM. No real messages are sent.
+The live workflow ends at research review. The observed run matched Engageware’s profile and employer domain. It used no campaign filter, so it established neither Direct nor Partner fit. Real contacts stay outside the demo database and dispatch paths.
+
+For a real deployment, reuse the sourcing adapters, review rules and feedback ledger. Connect verified profiles through a controlled intake step that checks VRM ownership, existing customers, competitors, prior outreach and opt-outs. Add authorized messaging, reply and calendar adapters, then verify delivery receipts, scheduling and takeover before enabling sends.
 
 ## What breaks first at 100 employees?
 
-SQLite serializes writers and the demo saves an entire run per transaction. Move to indexed records with unique company and person ownership, scoped employee access, worker leases and a queue. Rate-limit each provider, keep opt-outs centralized, and reconcile delivery receipts before retrying uncertain sends.
+SQLite serializes writers and the demo saves an entire run per transaction. Move to indexed records with unique company and person ownership, scoped employee access, worker leases and a queue. Rate-limit each provider, centralize opt-outs and reconcile delivery receipts before retrying uncertain sends.

@@ -69,7 +69,7 @@ def signals(key, search, scan):
 
 def buyer(person, bucket):
     title = (person.get("title") or "").lower()
-    if re.search(r"\b(student|intern|trainee)\b", title):
+    if re.search(r"\b(student|intern|trainee|former|retired)\b", title):
         return False
     roles = {"Direct": r"operations|merchandis|pricing|\bcoo\b",
              "Partner": r"e-?commerce|operations",
@@ -77,14 +77,41 @@ def buyer(person, bucket):
     return bool(re.search(roles[bucket] + r"|founder|owner|\bceo\b", title))
 
 
+def subject_companies(title, companies):
+    """Hold ambiguous multi-company signals before spending lookup credits."""
+    if len(companies) <= 1:
+        return companies
+    def words(value):
+        return re.sub(r"[^\w\s]", "", value.casefold()).split()
+    headline = " " + " ".join(words(title or "")) + " "
+    matches = []
+    for company in companies:
+        name = " ".join(words(company.get("name") or ""))
+        name = re.sub(r" (?:sp z oo|ltd|inc|llc|corp|gmbh|plc)$", "", name)
+        if name and f" {name} " in headline:
+            matches.append(company)
+    return matches if len(matches) == 1 else []
+
+
+def preference(person):
+    title = (person.get("title") or "").lower()
+    if re.search(r"operations|revops|merchandis|pricing|e-?commerce|\bcoo\b", title):
+        return 0
+    return 1
+
+
 def discover(key, search, scan, bucket, normalize):
     for signal in signals(key, search, scan):
         people = records(signal, "people")
         companies = records(signal, "companies")
-        if not companies:
+        subjects = subject_companies(signal.get("title"), companies)
+        if not subjects:
             yield {"signal_id": identifier(signal), "signal": signal.get("title"),
-                   "source_url": signal.get("source_url")}
-        for company in companies:
+                   "source_url": signal.get("source_url"), "received_at": signal.get("received_at"),
+                   "company_candidates": [c.get("name") for c in companies]}
+            continue
+        people.sort(key=preference)
+        for company in subjects:
             name = (company.get("name") or "").strip()
             site = company.get("website_url") or ""
             host = parse.urlsplit(site if "://" in site else "//" + site).hostname
@@ -99,12 +126,25 @@ def discover(key, search, scan, bucket, normalize):
             matches = [p for p in people if (p.get("company_name") or "").strip().casefold()
                        == name.casefold() and buyer(p, bucket)]
             best = next((p for p in matches if normalize(p.get("linkedin_url") or "")), None)
+            row["employer_evidence"] = "signal employer" if best else None
+            # A person attached to a single company signal can be checked against
+            # its domain. Never guess which of several companies employs them.
+            if not best and len(companies) == 1:
+                best = next((p for p in people if not (p.get("company_name") or "").strip()
+                             and buyer(p, bucket) and normalize(p.get("linkedin_url") or "")), None)
+                if best:
+                    row["employer_evidence"] = "unverified signal association"
             if not best:
                 employees = get(key, f"companies/{identifier(company)}/employees", limit=100)
-                best = next((p for p in records(employees, "data") if buyer(p, bucket)
+                staff = sorted(records(employees, "data"), key=preference)
+                best = next((p for p in staff if buyer(p, bucket)
                              and normalize(p.get("linkedin_url") or "")), None)
+                if best:
+                    row["employer_evidence"] = "company employee list"
             if not best:
                 best = next((p for p in matches if p.get("first_name") and p.get("last_name")), {})
+                if best:
+                    row["employer_evidence"] = "signal employer"
             row.update({field: best.get(field) for field in
                         ("linkedin_url", "first_name", "last_name", "title")})
             yield row

@@ -9,6 +9,8 @@ Use the signed-in Zynt interface or connected Zynt tools. Keep live data separat
 
 ## API sourcing
 
+Credentials come from exported variables or the ignored repository-root .env. Use `python3 skills/viktor-sourcing/scripts/source.py --check` to check Zynt health and BetterContact account access only. Account denial does not establish a profile denial. For an explicitly authorized, potentially billable profile test use `--check-profile URL --live` instead of `--check`. Treat unverified signal associations as research until the employer domain and LinkedIn URL match. Never display the file or its contents. Profile lookups default to curl. Review needs_company_review manually before any enrichment. Never treat a company or profile mismatch as a verified buyer.
+
 Use `python3 skills/viktor-sourcing/scripts/source.py --zynt --scan 10 --limit 3` from the repo root when ZYNT_API_KEY is available. This reads live Zynt signals and previews requests. Add `--search "pipeline"` for a literal filter, or `--bucket Direct` or `--bucket Partner` for evidence checks. Only add `--live` for authorized BetterContact lookups with BETTERCONTACT_API_KEY available. Never echo keys. Do not treat a failed request as an empty search.
 
 Check the returned source date separately from received_at. Review uncertain employer matches and missing evidence. A Direct lead still needs DTC verification. If the API is unavailable use the browser workflow below. No writes to Zynt, CRM or messaging systems.
