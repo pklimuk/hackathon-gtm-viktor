@@ -28,7 +28,16 @@ The [walkthrough commands](skills/outbound-autopilot/references/showcase.md) use
 
 ## Optional research outside the demo
 
-The separate [sourcing skill](skills/viktor-sourcing/SKILL.md) uses signed-in Zynt results or public fallback research. Normalize findings to local JSON and preview before any provider lookup.
+The separate [sourcing skill](skills/viktor-sourcing/SKILL.md) uses signed-in Zynt results or public fallback research. Use the [Zynt API](https://app.getzynt.com/docs) with `ZYNT_API_KEY` in the environment. The first command reads live signals and previews enrichment. The second can spend [BetterContact](https://doc.bettercontact.rocks/api-reference/enrich_profile/lead) credits with `BETTERCONTACT_API_KEY`. Never paste secrets into chat or store them in Git.
+
+```sh
+python3 skills/viktor-sourcing/scripts/source.py --zynt --search "pipeline" --scan 10
+python3 skills/viktor-sourcing/scripts/source.py --zynt --search "pipeline" --scan 10 --live --limit 1
+```
+
+The CLI ranks signals by Zynt score and checks employer names before selecting a buyer. If necessary it searches the first 100 employees returned for the company. Use `--bucket Direct` or `--bucket Partner` for campaign-specific checks. Missing evidence stays in research. Output is one JSON object per line. Each invocation fetches fresh data, so use normalized local JSON instead when you need fixed inputs.
+
+Preview a fictional input offline with the following command.
 
 ```sh
 python3 skills/viktor-sourcing/scripts/source.py skills/viktor-sourcing/example.json --bucket Direct
