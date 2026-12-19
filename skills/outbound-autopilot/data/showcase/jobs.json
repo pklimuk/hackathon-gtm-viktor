@@ -1,0 +1,4 @@
+[
+  {"bucket":"Direct","channel":"LinkedIn","schedule":"paused","roles":["Head of Operations","COO"],"source":"Mock VRM seed Field Loom → Zynt apparel lookalikes → BetterContact role verification","workflow":"weekly competitor pricing report"},
+  {"bucket":"Partner","channel":"Email","schedule":"paused","roles":["Store owner","Ecommerce lead"],"source":"Mock part-time ecommerce VA posting → BetterContact role verification","workflow":"AI-assisted shipment checks with human review"}
+]

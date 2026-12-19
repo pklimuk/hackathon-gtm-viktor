@@ -1,0 +1,5 @@
+[
+  {"company":"Example Metrics","company_domain":"metrics.example","signal":"Hiring a RevOps lead to consolidate weekly pipeline reports","linkedin_url":"https://www.linkedin.com/in/fictional-viktor-example/?trk=sample"},
+  {"company":"Example Work","company_domain":"work.example","signal":"Expanding sales operations","first_name":"Demo","last_name":"Example"},
+  {"company":"Example Team","company_domain":"team.example","signal":"Hiring a sales analyst","linkedin_url":"https://www.linkedin.com/company/example-team/"}
+]

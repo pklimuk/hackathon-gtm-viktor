@@ -1,0 +1,1 @@
+Require role ownership, a matching workflow and a specific signal. Exclude students, Viktor competitors, existing customers, poor-fit roles, prior outreach and opt-outs. Deduplicate IDs and companies across employees. Hold uncertain matches for research.

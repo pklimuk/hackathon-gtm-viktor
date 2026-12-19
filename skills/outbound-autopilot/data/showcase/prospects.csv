@@ -1,0 +1,5 @@
+id,bucket,name,role,company,signal,unknown
+D1,Direct,Maya Reed,Head of Operations,Oakline Tees,Weekly manual price checks across 40 apparel SKUs,Current spreadsheet format
+D2,Direct,Noah Lane,COO,Juniper Stitch,Merchandising team compares competitor discounts every Monday,Number of competitors
+P1,Partner,Eva Hill,Store owner,Fern Parcel,Part-time VA ad requests AI-assisted late shipment checks and courier drafts,Delivery status feed
+P2,Partner,Sam Lake,Ecommerce lead,Blue Hem Studio,Part-time VA ad requests weekly AI shipping exception summaries,Promised date field

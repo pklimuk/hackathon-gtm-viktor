@@ -1,0 +1,19 @@
+id,bucket,name,role,company,signal,unknown
+D3,Direct,Iris Cole,COO,Pine Thread,Friday competitor price checks on linen shirts,Report format
+D4,Direct,Omar Glen,Head of Operations,Creek Twill,Weekly competitor discount checks on hoodies,Competitor list
+D5,Direct,Bea Fox,COO,April Denim,Weekly competitor pricing review for denim,Size variants
+D6,Direct,Leon West,Head of Operations,Elm Rib,Monday competitor price comparisons on knitwear,SKU mapping
+D7,Direct,Jia Park,COO,Marble Hem,Weekly competitor pricing report for activewear,Reporting day
+D8,Direct,Kim Moss,Head of Operations,Thistle Cove,Tuesday competitor discount review for jackets,Product matches
+D9,Direct,Gus Finch,COO,Ash Pleat,Weekly competitor price checks on polos,Currency
+D10,Direct,Ren Hale,COO,Sage Cuff,Weekly competitor discount checks on shirts,Competitor list
+D11,Direct,Sam Reed,COO,Dune Loop,Monday competitor price checks on socks,Report format
+P3,Partner,Ari Clay,Store owner,Bramble Parcel,Part-time VA ad requests AI shipment checks for overdue parcels,Carrier
+P4,Partner,Pia Lake,Ecommerce lead,Elm Basket,Part-time VA ad requests AI shipping exception flags,Promised date field
+P5,Partner,Bo Gray,Store owner,Glass Post,Part-time VA ad requests AI shipment monitoring,Delivery status feed
+P6,Partner,Vi Marsh,Ecommerce lead,Lime Pouch,Part-time VA ad requests AI shipping delay checks,Carrier
+P7,Partner,Eli Rose,Store owner,Ridge Crate,Part-time VA ad requests AI shipment exception reports,Tracking fields
+P8,Partner,Ada Sky,Ecommerce lead,Shell Box,Part-time VA ad requests AI shipping summaries,Carrier
+P9,Partner,Io Reed,Store owner,Blue Acorn,Part-time VA ad requests AI shipment delay reviews,Promised date field
+P10,Partner,Sal Hill,Ecommerce lead,Frost Jar,Part-time VA ad requests AI shipping alerts,Delivery status feed
+P11,Partner,Jay Bell,Store owner,Linen Box,Part-time VA ad requests AI shipment checks,Carrier

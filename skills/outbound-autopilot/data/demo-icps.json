@@ -1,0 +1,28 @@
+{
+  "buckets": [
+    {
+      "id": "agency-ops",
+      "name": "Agency operations",
+      "market": "B2B",
+      "industries": ["marketing agency"],
+      "min_size": 15,
+      "max_size": 100,
+      "roles": ["COO", "Founder", "Head of Operations", "Managing Director", "CEO"],
+      "pain_points": ["recurring client reporting", "manual project updates", "client onboarding", "brief handoffs"],
+      "motivation": "Save operational time and grow without increasing headcount.",
+      "cadence_minutes": 15
+    },
+    {
+      "id": "saas-ops",
+      "name": "B2B software operations",
+      "market": "B2B",
+      "industries": ["software"],
+      "min_size": 30,
+      "max_size": 150,
+      "roles": ["COO", "Founder", "CEO", "Head of Operations"],
+      "pain_points": ["sales pipeline reporting", "support triage", "internal operations"],
+      "motivation": "Remove repetitive work from growing teams.",
+      "cadence_minutes": 15
+    }
+  ]
+}

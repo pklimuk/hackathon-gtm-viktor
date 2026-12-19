@@ -1,0 +1,35 @@
+{
+  "simulation": true,
+  "booking_link": "https://cal.com/viktor-outbound-demo/15min",
+  "employees": [
+    {"id":"mia","name":"Mia Nowak","role":"Product Engineer","voice":{"style":"casual, concise, curious, no sales jargon","examples":["hey! quick question — how are you handling that these days?","nice, makes sense. happy to show you what we built if useful."]}},
+    {"id":"jordan","name":"Jordan Lee","role":"Customer Success","voice":{"style":"warm, clear, professional","examples":["Hi! I thought of your team when we started working on this.","Happy to walk you through it if that would help."]}}
+  ],
+  "companies": [
+    {"id":"northstar","name":"Northstar Digital","industry":"marketing agency","market":"B2B","size":45,"needs":["recurring client reporting","reconciling spreadsheets"],"tools":["Slack","Google Sheets"],"competitor":false,"existing_customer":false},
+    {"id":"paperkite","name":"Paperkite Creative","industry":"marketing agency","market":"B2B","size":32,"needs":["campaign reporting","manual project updates"],"tools":["Slack","Notion"],"competitor":false,"existing_customer":false},
+    {"id":"orbit","name":"Orbit Studio","industry":"marketing agency","market":"B2B","size":58,"needs":["weekly project status","client onboarding"],"tools":["Slack","Asana"],"competitor":false,"existing_customer":false},
+    {"id":"cinder","name":"Cinder Works","industry":"marketing agency","market":"B2B","size":24,"needs":["client brief handoffs","project status"],"tools":["Slack","Google Drive"],"competitor":false,"existing_customer":false},
+    {"id":"daybreak","name":"Daybreak Agency","industry":"marketing agency","market":"B2B","size":71,"needs":["weekly client reports"],"tools":["Slack"],"competitor":false,"existing_customer":false},
+    {"id":"fern","name":"Fern Systems","industry":"software","market":"B2B","size":82,"needs":["sales pipeline reporting","support triage"],"tools":["HubSpot","Slack"],"competitor":false,"existing_customer":false},
+    {"id":"river","name":"Riverbyte","industry":"software","market":"B2B","size":116,"needs":["internal operations","support reporting"],"tools":["Slack","Linear"],"competitor":false,"existing_customer":false},
+    {"id":"university","name":"Mock University","industry":"education","market":"B2C","size":800,"needs":[],"tools":[],"competitor":false,"existing_customer":false},
+    {"id":"competitor","name":"Aster AI","industry":"software","market":"B2B","size":40,"needs":["reporting"],"tools":[],"competitor":true,"existing_customer":false},
+    {"id":"customer","name":"Juniper Co","industry":"marketing agency","market":"B2B","size":43,"needs":["client reports"],"tools":["Slack"],"competitor":false,"existing_customer":true},
+    {"id":"retail","name":"Bluebird Retail","industry":"retail","market":"B2C","size":12,"needs":["inventory"],"tools":[],"competitor":false,"existing_customer":false}
+  ],
+  "contacts": [
+    {"id":"sarah","name":"Sarah Chen","role":"COO","company_id":"northstar","relationships":{"mia":0.95,"jordan":0.40},"relationship_context":"Former coworker","scenario":"integrations"},
+    {"id":"alex","name":"Alex Rivera","role":"Founder","company_id":"paperkite","relationships":{"mia":0.90},"relationship_context":"Met at a fictional startup meetup","scenario":"interested"},
+    {"id":"nina","name":"Nina Patel","role":"Head of Operations","company_id":"orbit","relationships":{"mia":0.85},"relationship_context":"Professional connection","scenario":"interested"},
+    {"id":"leo","name":"Leo Park","role":"Managing Director","company_id":"cinder","relationships":{"mia":0.80},"relationship_context":"Professional connection","scenario":"interested"},
+    {"id":"eva","name":"Eva Novak","role":"COO","company_id":"daybreak","relationships":{"mia":0.75,"jordan":0.85},"relationship_context":"Professional connection","scenario":"not_interested"},
+    {"id":"dan","name":"Daniel Ross","role":"COO","company_id":"fern","relationships":{"mia":0.70},"relationship_context":"Professional connection","scenario":"security"},
+    {"id":"sam","name":"Sam Taylor","role":"Founder","company_id":"river","relationships":{"mia":0.65,"jordan":0.95},"relationship_context":"Professional connection","scenario":"silent"},
+    {"id":"student","name":"Oli Martin","role":"Student","company_id":"university","relationships":{"mia":0.90},"relationship_context":"University network","scenario":"silent"},
+    {"id":"competitor","name":"Robin Stone","role":"CEO","company_id":"competitor","relationships":{"mia":0.70},"relationship_context":"Professional connection","scenario":"silent"},
+    {"id":"customer","name":"Jamie Ford","role":"COO","company_id":"customer","relationships":{"mia":0.80},"relationship_context":"Professional connection","scenario":"silent"},
+    {"id":"wrongrole","name":"Casey Lane","role":"Design Intern","company_id":"northstar","relationships":{"mia":0.70},"relationship_context":"Professional connection","scenario":"silent"},
+    {"id":"retail","name":"Morgan Bell","role":"Store Manager","company_id":"retail","relationships":{"mia":0.60},"relationship_context":"Professional connection","scenario":"silent"}
+  ]
+}
